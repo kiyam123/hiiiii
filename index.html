@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Message from your Disciple</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Varela+Round&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    
+    <style>
+        :root {
+            --binghe-red: #b30000;
+            --gold: #d4af37;
+            --soft-pink: #ffe5ec;
+            --demon-black: #1a1a1a;
+            --kawaii-pink: #ff4d6d;
+        }
+
+        body {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            background: radial-gradient(circle, #ffffff 0%, #ffe5ec 100%);
+            font-family: 'Varela Round', sans-serif;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        #entry-page {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 100;
+        }
+
+        .click-btn {
+            padding: 20px 50px;
+            font-size: 2rem;
+            font-family: 'Fredoka One', cursive;
+            background-color: var(--binghe-red);
+            color: white;
+            border: 4px solid var(--gold);
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(179, 0, 0, 0.4);
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        #valentine-page {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        #container {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 30px;
+            border: 4px solid var(--binghe-red);
+            box-shadow: 0 15px 40px rgba(179, 0, 0, 0.2);
+            max-width: 400px;
+            width: 90%;
+            z-index: 10;
+        }
+
+        h1 { color: var(--binghe-red); font-family: 'Fredoka One', cursive; font-size: 1.8rem; margin-bottom: 20px; }
+        .gif-container { height: 220px; margin-bottom: 20px; }
+        img { max-height: 100%; border-radius: 20px; border: 3px solid var(--gold); }
+
+        .buttons { display: flex; justify-content: center; gap: 15px; height: 60px; position: relative; }
+        button { padding: 12px 30px; font-size: 1.2rem; font-family: 'Fredoka One', cursive; border: none; border-radius: 50px; cursor: pointer; }
+
+        #yesBtn { background: linear-gradient(45deg, var(--kawaii-pink), var(--binghe-red)); color: white; }
+        #noBtn { background-color: var(--demon-black); color: #ffffff; position: absolute; white-space: nowrap; }
+
+        .success-msg { display: none; color: var(--binghe-red); font-family: 'Fredoka One', cursive; font-size: 1.6rem; animation: heartBeat 1.2s infinite; }
+
+        @keyframes heartBeat { 0% { transform: scale(1); } 50% { transform: scale(1.08); } 100% { transform: scale(1); } }
+        .heart { position: absolute; color: var(--kawaii-pink); opacity: 0.3; animation: float 4s linear infinite; z-index: 1; }
+        @keyframes float { 0% { transform: translateY(100vh) rotate(0deg); opacity: 1; } 100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; } }
+    </style>
+</head>
+<body>
+
+    <audio id="bgMusic" loop>
+        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        for (let i = 0; i < 15; i++) {
+            const heart = document.createElement('div');
+            heart.className = 'heart';
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDelay = Math.random() * 4 + 's';
+            heart.style.fontSize = (Math.random() * 20 + 10) + 'px';
+            document.body.appendChild(heart);
+        }
+    </script>
+
+    <div id="entry-page">
+        <button class="click-btn" onclick="startValentine()">CLICK HERE ❤️</button>
+    </div>
+
+    <div id="valentine-page">
+        <div id="container">
+            <div class="gif-container">
+                <img id="bingheGif" src="https://media.tenor.com/M_vI1G_lE78AAAAC/luo-binghe-scumbag-system.gif" alt="Luo Binghe">
+            </div>
+            <h1 id="questionText">Shizun, will you be my Valentine?</h1>
+            <div class="buttons" id="buttonLayout">
+                <button id="yesBtn">YES! ❤️</button>
+                <button id="noBtn">No</button>
+            </div>
+            <div id="success" class="success-msg">
+                I knew Shizun wouldn't leave me! <br>✨ I love you! ✨
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const entryPage = document.getElementById('entry-page');
+        const valentinePage = document.getElementById('valentine-page');
+        const noBtn = document.getElementById('noBtn');
+        const yesBtn = document.getElementById('yesBtn');
+        const gif = document.getElementById('bingheGif');
+        const music = document.getElementById('bgMusic');
+
+        const angryGif = "https://media.tenor.com/T_7H5I17600AAAAC/luo-binghe-svsss.gif";
+        const happyGif = "https://media.tenor.com/t78yS3Y-C38AAAAC/luo-binghe-puppy-eyes.gif";
+
+        function startValentine() {
+            entryPage.style.display = 'none';
+            valentinePage.style.display = 'flex';
+            music.play(); // Starts the music on user interaction
+        }
+
+        function moveButton() {
+            gif.src = angryGif;
+            const x = Math.random() * (window.innerWidth - noBtn.offsetWidth - 50);
+            const y = Math.random() * (window.innerHeight - noBtn.offsetHeight - 50);
+            noBtn.style.position = 'fixed';
+            noBtn.style.left = x + 'px';
+            noBtn.style.top = y + 'px';
+        }
+
+        noBtn.addEventListener('mouseover', moveButton);
+        noBtn.addEventListener('touchstart', (e) => { e.preventDefault(); moveButton(); });
+        noBtn.addEventListener('click', () => {
+            noBtn.style.display = 'none';
+            alert("System Notification: 'No' is locked by the protagonist's influence.");
+        });
+
+        yesBtn.addEventListener('click', () => {
+            gif.src = happyGif;
+            document.getElementById('questionText').style.display = 'none';
+            document.getElementById('buttonLayout').style.display = 'none';
+            document.getElementById('success').style.display = 'block';
+            confetti({ particleCount: 150, spread: 70, origin: { y: 0.6 } });
+        });
+    </script>
+</body>
+</html>
